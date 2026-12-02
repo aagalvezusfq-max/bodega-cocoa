@@ -19,7 +19,7 @@ Historias: HU-1.1, HU-1.2, HU-2.1, HU-3.1, HU-3.2.
 - Si el valor pasa de 500 dólares, la reserva lleva la línea «objeto extra». El estudiante no ve el monto (PRD S9).
 - Una reserva pendiente no aparta la unidad (PRD S3).
 - La sesión del estudiante dura una hora (PRD, regla 7).
-- Cancelar solo si está pendiente o aprobada, y solo hasta una hora antes del fin (PRD S7).
+- Cancelar solo si está pendiente o aprobada, y solo hasta una hora antes del fin (PRD S7). Antes pide confirmación: «Sí, cancelar» o «Volver».
 
 ## Datos
 

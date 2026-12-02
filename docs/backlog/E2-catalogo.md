@@ -16,7 +16,7 @@ Como estudiante, quiero ver el catálogo con foto, cantidad o unidad, horario y 
   ENTONCES veo la cámara de cine y no el trípode.
 
 - **CA-2.1.2**
-  DADO que soy Ana, de Cine y 6.º semestre,
+  DADO que soy Andrés, de Cine y 6.º semestre,
   CUANDO miro el drone,
   ENTONCES leo «No corresponde a tu semestre» y la tarjeta no se puede reservar.
 

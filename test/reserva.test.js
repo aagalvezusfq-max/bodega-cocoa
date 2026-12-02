@@ -9,7 +9,7 @@ import {
   catalogoParaEstudiante,
 } from "../src/dominio/reserva.js";
 
-const ana = { id: "ana", nombre: "Ana Ejemplo", carrera: "Cine", semestre: 6 };
+const ana = { id: "ana", nombre: "Andrés Ejemplo", carrera: "Cine", semestre: 6 };
 const camara = {
   id: "cam-cine",
   nombre: "Cámara de cine",

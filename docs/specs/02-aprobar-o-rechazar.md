@@ -8,6 +8,8 @@ Lista de reservas para el administrador: estudiante, carrera, semestre, equipo, 
 
 Hay un solo botón primario: «Aprobar reserva». Rechazar es secundario y exige un motivo.
 
+Aprobar y rechazar piden confirmación antes de cambiar el estado. El primario pasa a ser «Sí, aprobar» o «Sí, rechazar». «Volver» cierra la pregunta y deja la reserva pendiente. Si el motivo está vacío, el rechazo no llega a esa pregunta.
+
 «Descargar Excel» baja un CSV con objeto, estudiante, inicio, fin, estado y si ya volvió. Excel lo abre. No es un archivo .xlsx.
 
 ## Reglas que aplica

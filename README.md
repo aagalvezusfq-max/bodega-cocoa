@@ -18,18 +18,17 @@ npm run dev
 
 Abre http://localhost:5173
 
-En la entrada hay tres cuentas de demostración: Ana Ejemplo, Santiago y Administrador 2.
+En la entrada hay tres cuentas de demostración: Andrés Ejemplo, Santiago y Administrador 2.
+
+El recorrido de la presentación está en [docs/guia.md](docs/guia.md).
 
 ## Catálogo demo
 
-El archivo de D2L no estaba en esta computadora. El prototipo usa un catálogo de respaldo y lo dice en pantalla. Para cambiarlo:
-
-1. Copia `catalogo_demo_estudiantes.zip` en la carpeta `data/`.
-2. Ejecuta `npm run importar`.
-3. Vuelve a abrir el prototipo.
+El prototipo usa el catálogo de D2L: 30 productos, 100 unidades y 5 kits. Si hay que volver a cargarlo, copia `catalogo_demo_estudiantes.zip` en `data/` y ejecuta `npm run importar`.
 
 ## Documentos
 
+- [Guía de uso](docs/guia.md)
 - [PRD](docs/prd/prd.md)
 - [Brand board](docs/diseno/brand-board.html)
 - [DESIGN.md](DESIGN.md)

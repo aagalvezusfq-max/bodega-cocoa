@@ -12,7 +12,7 @@ Como estudiante o administrador, quiero entrar con una cuenta ya creada, para re
 
 - **CA-1.1.1**
   DADO la pantalla de entrada,
-  CUANDO elijo «Entrar como Ana Ejemplo»,
+  CUANDO elijo «Entrar como Andrés Ejemplo»,
   ENTONCES veo el catálogo y mi nombre en la barra.
 
 - **CA-1.1.2**

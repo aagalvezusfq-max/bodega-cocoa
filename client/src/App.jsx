@@ -15,7 +15,7 @@ import {
 
 const CLAVE = "bodega-cocoa-reservas-v1";
 const USUARIOS = [
-  { id: "ana", nombre: "Ana Ejemplo", rol: "estudiante", carrera: "Cine", semestre: 6, clave: "demo" },
+  { id: "ana", nombre: "Andrés Ejemplo", rol: "estudiante", carrera: "Cine", semestre: 6, clave: "demo" },
   { id: "santiago", nombre: "Santiago", rol: "administrador", clave: "demo" },
   { id: "admin2", nombre: "Administrador 2", rol: "administrador", clave: "demo" },
 ];
@@ -78,7 +78,7 @@ export default function App() {
 
   useEffect(() => {
     let activo = true;
-    fetch("/catalogo/catalogo.json")
+    fetch("/catalogo/catalogo.json", { cache: "no-store" })
       .then((respuesta) => {
         if (!respuesta.ok) throw new Error("no");
         return respuesta.json();
@@ -248,7 +248,10 @@ function Catalogo({ cargando, errorCarga, productos, reservas, estudiante, onAbr
   const [busqueda, setBusqueda] = useState("");
   if (cargando) return <p>Cargando el catálogo…</p>;
   if (errorCarga) return <p className="error">{errorCarga}</p>;
-  const lista = productos.filter((producto) => normalizar(producto.nombre).includes(normalizar(busqueda.trim())));
+  const lista = productos.filter((producto) => {
+    const texto = normalizar(`${producto.nombre} ${producto.descripcion || ""}`);
+    return texto.includes(normalizar(busqueda.trim()));
+  });
   return (
     <section>
       <h1>Catálogo</h1>
@@ -365,6 +368,7 @@ function Ficha({ producto, estudiante, reservas, onVolver, onEnviar }) {
 
 function Historial({ reservas, onCancelar }) {
   const [error, setError] = useState("");
+  const [confirmaId, setConfirmaId] = useState("");
   if (reservas.length === 0) {
     return (
       <section className="vacia">
@@ -385,13 +389,19 @@ function Historial({ reservas, onCancelar }) {
             <p>{textoDeEstado(reserva)}</p>
             <p className="ayuda">Uso: {reserva.uso}</p>
             {["pendiente", "aprobada"].includes(reserva.estado) && (
-              <button
-                className="btn btn-secundario"
-                type="button"
-                onClick={() => setError(onCancelar(reserva.id))}
-              >
-                Cancelar reserva
-              </button>
+              confirmaId === reserva.id ? (
+                <div className="confirma">
+                  <p>¿Cancelas esta reserva de {nombres(reserva)}?</p>
+                  <div className="fila">
+                    <button className="btn btn-primario" type="button" onClick={() => { setError(onCancelar(reserva.id)); setConfirmaId(""); }}>Sí, cancelar</button>
+                    <button className="btn btn-secundario" type="button" onClick={() => setConfirmaId("")}>Volver</button>
+                  </div>
+                </div>
+              ) : (
+                <button className="btn btn-secundario" type="button" onClick={() => { setError(""); setConfirmaId(reserva.id); }}>
+                  Cancelar reserva
+                </button>
+              )
             )}
           </article>
         ))}
@@ -406,6 +416,7 @@ function Admin({ reservas, catalogo, onGuardar }) {
   const [motivo, setMotivo] = useState("");
   const [nota, setNota] = useState("");
   const [mensaje, setMensaje] = useState("");
+  const [confirma, setConfirma] = useState("");
   const reserva = reservas.find((item) => item.id === elegida) || reservas[0];
 
   function actualizar(resultado) {
@@ -417,6 +428,23 @@ function Admin({ reservas, catalogo, onGuardar }) {
     onGuardar(reservas.map((item) => (item.id === siguiente.id ? siguiente : item)));
     setMensaje(siguiente.estado === "aprobada" ? "Reserva aprobada." : "Reserva rechazada. El estudiante verá el motivo.");
     setMotivo("");
+  }
+
+  function pedir(accion) {
+    setMensaje("");
+    if (accion === "rechazar" && !motivo.trim()) {
+      setMensaje(rechazar(reserva, motivo).mensaje);
+      return;
+    }
+    setConfirma(accion);
+  }
+
+  function confirmar() {
+    const resultado = confirma === "aprobar"
+      ? aprobar(reserva, reservas, catalogo)
+      : rechazar(reserva, motivo);
+    setConfirma("");
+    actualizar(resultado);
   }
 
   function descargar() {
@@ -449,7 +477,7 @@ function Admin({ reservas, catalogo, onGuardar }) {
           </thead>
           <tbody>
             {reservas.map((item) => (
-              <tr key={item.id} className={item.id === reserva?.id ? "elegida" : ""} onClick={() => { setElegida(item.id); setMensaje(""); setNota(item.notaInterna || ""); }}>
+              <tr key={item.id} className={item.id === reserva?.id ? "elegida" : ""} onClick={() => { setElegida(item.id); setMensaje(""); setNota(item.notaInterna || ""); setConfirma(""); }}>
                 <td><button type="button" style={{ background: "none", border: "none", color: "var(--color-acento)", fontWeight: 700, padding: 0 }}>{item.estudiante}</button><br /><span className="ayuda">{item.carrera} · {item.semestre}.º semestre</span></td>
                 <td>{nombres(item)}</td>
                 <td>{formatoFecha(item.fin)}</td>
@@ -478,10 +506,26 @@ function Admin({ reservas, catalogo, onGuardar }) {
                 <label htmlFor="motivo">Motivo del rechazo</label>
                 <input id="motivo" value={motivo} onChange={(evento) => setMotivo(evento.target.value)} />
               </div>
-              <div className="fila">
-                <button className="btn btn-primario" type="button" onClick={() => actualizar(aprobar(reserva, reservas, catalogo))}>Aprobar reserva</button>
-                <button className="btn btn-secundario" type="button" onClick={() => actualizar(rechazar(reserva, motivo))}>Rechazar</button>
-              </div>
+              {confirma ? (
+                <div className="confirma">
+                  <p>
+                    {confirma === "aprobar"
+                      ? `¿Apruebas la reserva de ${reserva.estudiante}? ${nombres(reserva)} queda apartado.`
+                      : `¿Rechazas la reserva de ${reserva.estudiante}? Va a leer este motivo: ${motivo.trim()}`}
+                  </p>
+                  <div className="fila">
+                    <button className="btn btn-primario" type="button" onClick={confirmar}>
+                      {confirma === "aprobar" ? "Sí, aprobar" : "Sí, rechazar"}
+                    </button>
+                    <button className="btn btn-secundario" type="button" onClick={() => setConfirma("")}>Volver</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="fila">
+                  <button className="btn btn-primario" type="button" onClick={() => pedir("aprobar")}>Aprobar reserva</button>
+                  <button className="btn btn-secundario" type="button" onClick={() => pedir("rechazar")}>Rechazar</button>
+                </div>
+              )}
             </>
           )}
           {mensaje && <p className={mensaje.startsWith("Ya") || mensaje.startsWith("Escribe") || mensaje.startsWith("Solo") ? "error" : "exito"}>{mensaje}</p>}

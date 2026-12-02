@@ -1,111 +1,959 @@
 {
-  "origen": "respaldo",
-  "nota": "Catálogo de respaldo para ensayar el flujo. El de D2L lo reemplaza npm run importar.",
+  "origen": "demo",
   "productos": [
     {
-      "id": "cam-cine",
-      "nombre": "Cámara de cine",
-      "tipo": "unidad",
-      "valor": 1800,
-      "carreras": ["Cine"],
-      "desdeSemestre": 5,
-      "descripcion": "Hay tres cuerpos. Se elige la unidad.",
-      "unidades": [
-        { "id": "cam-01", "codigo": "CAM-01", "estado": "disponible" },
-        { "id": "cam-02", "codigo": "CAM-02", "estado": "disponible" },
-        { "id": "cam-03", "codigo": "CAM-03", "estado": "danado" }
-      ]
-    },
-    {
-      "id": "tripode",
-      "nombre": "Trípode",
+      "id": "p-1",
+      "nombre": "2 x 23.6 x 35.4\" Softbox",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Foto · Pertencen a los KITs de foto estudio",
+      "foto": "",
+      "estado": "disponible",
+      "unidades": [],
       "tipo": "cantidad",
-      "cantidad": 30,
-      "valor": 40,
-      "carreras": [],
-      "descripcion": "Se presta por cantidad. Treinta trípodes son un solo objeto.",
-      "unidades": []
+      "cantidad": 2
     },
     {
-      "id": "micro",
-      "nombre": "Micrófono de solapa",
-      "tipo": "unidad",
-      "estado": "mantenimiento",
-      "valor": 90,
+      "id": "p-2",
+      "nombre": "40\" Black and Silver Umbrella",
+      "valor": 0,
       "carreras": [],
-      "descripcion": "No se puede reservar mientras está en mantenimiento.",
-      "unidades": [{ "id": "mic-01", "codigo": "MIC-01", "estado": "mantenimiento" }]
+      "desdeSemestre": null,
+      "descripcion": "Foto · GODOX · Pertenece a los KITs GODOX foto estudio.",
+      "foto": "/catalogo/fotos/926912.jpg",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 4
     },
     {
-      "id": "estudio",
-      "nombre": "Estudio de TV · Miguel de Santiago",
-      "tipo": "espacio",
+      "id": "p-3",
+      "nombre": "Atomos Disco duro Mastercaddy 4k",
+      "valor": 349.95,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Accesorios de Cámara · '-Disco duro para Monitor Atomos de 512 GB -Viene con un lector (aparte) para pasar información a la computadora",
+      "foto": "/catalogo/fotos/475200.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-1",
+          "codigo": "170226424935",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-2",
+          "codigo": "170225423484",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-4",
+      "nombre": "Atomos Ninja Flame 7\"",
+      "valor": 748,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Accesorios de Cámara · Atom · Monitor de grabación en cámara de 920 x 1200 que combina grabación 4K con un panel FRC de 10 bits que admite la visualización nativa de metraje HDR (log), as…",
+      "foto": "/catalogo/fotos/218162.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-3",
+          "codigo": "K10A94NJF50E08",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-4",
+          "codigo": "K10A94NJF50E09",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-5",
+          "codigo": "K10A94NJF50E07",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-6",
+          "codigo": "K10A94NJF50E06",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-5",
+      "nombre": "Avenger Steel Baby Stand",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Grip · Avenger · Es un soporte para trabajo pesado con una capacidad de carga de 19.84 lb. Tiene una longitud cerrada de 49 \"y pesa 19.8 lb. El soporte tiene un perno superio…",
+      "foto": "/catalogo/fotos/212040.jpg",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 18
+    },
+    {
+      "id": "p-6",
+      "nombre": "Avenger Steel Combo Stand",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Grip · Avenger · El stand tiene 3 bandas y 4 secciones con una altura máxima de 14.7 '.",
+      "foto": "/catalogo/fotos/211880.jpg",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 4
+    },
+    {
+      "id": "p-7",
+      "nombre": "Boya lavalier",
+      "valor": 24.55,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "MOJO · Boya · Omnidirectional Lavalier Microphone",
+      "foto": "/catalogo/fotos/701242.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-7",
+          "codigo": "BY1812030453",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-8",
+          "codigo": "BY1812032057",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-9",
+          "codigo": "BY1812032233",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-10",
+          "codigo": "BY1812030425",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-8",
+      "nombre": "Fotómetro Spectra",
+      "valor": 569.94,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Accesorios de Video · Professional IV a digital exposure meter.",
+      "foto": "/catalogo/fotos/132247.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-11",
+          "codigo": "075338",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-12",
+          "codigo": "07544",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-9",
+      "nombre": "Godox XT-16 Wireless Power-Control Flash Trigger 2.4G (Transmitter and Receiver)",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Foto · Pertenecen a los KITs de foto estudio.",
+      "foto": "/catalogo/fotos/926918.jpg",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 2
+    },
+    {
+      "id": "p-10",
+      "nombre": "Grabadora portátil Tascam DR-05",
+      "valor": 109,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Grabadoras y Mezcladoras · TASCAM · Incluye: - Cable USB a mini-USB",
+      "foto": "/catalogo/fotos/106102.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-13",
+          "codigo": "17X4913",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-14",
+          "codigo": "0674786",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-15",
+          "codigo": "17X7738",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-11",
+      "nombre": "Hensel 9900 Soft Bag",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Foto · Hensel · The Hensel 9900 Soft Bag (Black) is a lightweight nylon bag designed to carry a Hensel 22\" white or silver beauty dish reflector. There is an internal pocket…",
+      "foto": "/catalogo/fotos/1168023.jpg",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 2
+    },
+    {
+      "id": "p-12",
+      "nombre": "Ikan F200",
+      "valor": 1270,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Luces y Accesorios · IKAN · La luz LED Fresnel 200 W de White Star WS-F200 de 6 \", tiene una salida incandescente equivalente a 700W con un bajo consumo de 200W. Incluye: Bardoor y cabl…",
+      "foto": "/catalogo/fotos/212115.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-16",
+          "codigo": "R15192401",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-17",
+          "codigo": "R15192404",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-18",
+          "codigo": "Q04192405",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-19",
+          "codigo": "R15202401",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-20",
+          "codigo": "R15192410",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-21",
+          "codigo": "R15202405",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-22",
+          "codigo": "R15192408",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-13",
+      "nombre": "ikan NP-F750 L-Series Compatible Battery (7.4V, 5800 mAh)",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Accesorios de Video",
+      "foto": "",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 6
+    },
+    {
+      "id": "p-14",
+      "nombre": "IKAN stands",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Luces y Accesorios",
+      "foto": "",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 3
+    },
+    {
+      "id": "p-15",
+      "nombre": "Insta360 X3 360° Camera",
+      "valor": 499,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Cámaras · B&h · camar mojo 360x",
+      "foto": "/catalogo/fotos/2193689.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-23",
+          "codigo": "JAQEB2303EYM6B",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-16",
+      "nombre": "LUME CUBE",
+      "valor": 79.99,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "MOJO · Lume cube · Periodismo mobil. Incluye: cable USB",
+      "foto": "/catalogo/fotos/249033.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-24",
+          "codigo": "unidad 24",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-25",
+          "codigo": "unidad 25",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-26",
+          "codigo": "unidad 26",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-27",
+          "codigo": "unidad 27",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-17",
+      "nombre": "Luz Led individual",
+      "valor": 69.95,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Luces y Accesorios · Limo · #11. LED marca Limo: Viene con estuche cargador, batería, adaptador para cámara y 4 filtros (naranja, azul transparente y violeta).",
+      "foto": "/catalogo/fotos/106118.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-28",
+          "codigo": "unidad 28",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-29",
+          "codigo": "unidad 29",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-30",
+          "codigo": "unidad 30",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-31",
+          "codigo": "unidad 31",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-32",
+          "codigo": "unidad 32",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-33",
+          "codigo": "unidad 33",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-34",
+          "codigo": "unidad 34",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-35",
+          "codigo": "unidad 35",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-36",
+          "codigo": "unidad 36",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-37",
+          "codigo": "unidad 37",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-38",
+          "codigo": "unidad 38",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-39",
+          "codigo": "unidad 39",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-18",
+      "nombre": "Oculus quest",
+      "valor": 749,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Interactividad · Oculus · Viene con: - Visor Oculus quest. - Protector de lente. - 2 controles. - 2 pilas. - Cable usbc a usbc. - Cargador 15w. - Case.",
+      "foto": "/catalogo/fotos/623501.png",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-40",
+          "codigo": "HMX9476",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-19",
+      "nombre": "Onyx Half x 1 Bi-Color LED 3-Point Light",
+      "valor": 449,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Luces y Accesorios · IKAN · The Onyx Half x 1 Bi-Color LED Light from ikan is a 14.5 x 11 x 1.75\" LED panel that allows you to select color temperatures from 3200 to 5600K, or anywhere …",
+      "foto": "/catalogo/fotos/1252585.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-41",
+          "codigo": "unidad 41",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-42",
+          "codigo": "unidad 42",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-43",
+          "codigo": "unidad 43",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-20",
+      "nombre": "Samsung Galaxy S21 5G",
+      "valor": 1000,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Medios interactivos · Samsung · Samsung Galaxy S21 Dual-SIM 128GB 5G, que cuenta con un sistema de cámara triple y una gran cantidad de tecnologías compatibles con IA de nivel profesional. …",
+      "foto": "/catalogo/fotos/1166164.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-44",
+          "codigo": "R5CR3243STR-IMEI 1: 352859304988614",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-45",
+          "codigo": "R5CR3243RTN-IMEI 1: 352859304988283",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-46",
+          "codigo": "R5CR3243B8A-IMEI 1: 35285304983474",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-47",
+          "codigo": "R5CR3243Z7R-IMEI 1: 352859304990396",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-48",
+          "codigo": "R5CR3243RCA-IMEI 1: 352859304988135",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-49",
+          "codigo": "R5CR3243S0B-IMEI 1: 352859304988341",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-50",
+          "codigo": "R5CR3243BFV-IMEI 1: 352859304983540",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-51",
+          "codigo": "R5CR3243WZW-IMEI 1: 352859304989653",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-21",
+      "nombre": "SK 400 II GODOX",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Foto · GODOX · Con un número guía de 213, el SK400II Studio Strobe de Godox es una fuente de flash con equilibrio de luz diurna de 5600K que ofrece un núcleo sólido y funci…",
+      "foto": "/catalogo/fotos/926898.jpg",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 6
+    },
+    {
+      "id": "p-22",
+      "nombre": "Sony Lavalier UWP-D11",
+      "valor": 648.91,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Microfonía y Accesorios · Sony · Tienen pantallas LCD fáciles de leer, ancho de banda de RF amplio, alimentación y carga USB, escaneo de canales automático, sincronización infrarroja entre t…",
+      "foto": "/catalogo/fotos/106109.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-52",
+          "codigo": "RECEPTOR: 115341 EMISOR: n/a",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-53",
+          "codigo": "EMISOR 113400",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-54",
+          "codigo": "EMISOR 113404 RECEPTOR 115328",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-55",
+          "codigo": "EMISOR 113402 RECEPTOR 115339",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-56",
+          "codigo": "RECEPTOR:s /n. EMISOR: 100580",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-57",
+          "codigo": "EMISOR 100570 RECEPTOR 103425",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-58",
+          "codigo": "E 113406 R 115337",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-59",
+          "codigo": "EMISOR 113339 RECEPTOR 115326",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-60",
+          "codigo": "EMISOR N/A RECEPTOR 115336",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-61",
+          "codigo": "UTX-B03: 115343 URX-P03: 100583",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-62",
+          "codigo": "EMISOR 113397 RECEPTOR 115334",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-63",
+          "codigo": "EMISOR 113398 RECEPTOR 115335",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-64",
+          "codigo": "EMISOR 113388  RECEPTOR 115325",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-23",
+      "nombre": "Sony lavalier UWP-V1",
+      "valor": 958.93,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Microfonía y Accesorios · Sony · Par disponible.",
+      "foto": "/catalogo/fotos/106110.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-65",
+          "codigo": "RECEPTOR: 141638 EMISOR: 140375",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-66",
+          "codigo": "RECEPTOR: 141752  EMISOR: 140373",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-67",
+          "codigo": "EMISOR: 140272 RECEPTOR: 141754",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-68",
+          "codigo": "EMISOR: 131701 RECEPTOR: 131866",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-69",
+          "codigo": "TRASMISOR 115329 RECEPTOR 1133911",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-24",
+      "nombre": "Sony PXW-Z90V",
+      "valor": 2598,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Cámaras · Viene con: Plato, tapa de lente y handle. PXW-Z90V 4K HDR XDCAM de Sony ofrece capacidades de autoenfoque de detección de fase (AF) y HDR en un cuerpo compac…",
+      "foto": "/catalogo/fotos/478365.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-70",
+          "codigo": "200319",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-71",
+          "codigo": "200327",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-72",
+          "codigo": "2000276",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-73",
+          "codigo": "2000341",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-74",
+          "codigo": "2000035",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-75",
+          "codigo": "2000383",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-76",
+          "codigo": "2005183",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-77",
+          "codigo": "20005176",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-25",
+      "nombre": "Sony VPLL - Converter",
+      "valor": 2080,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Óptica · Sony · Notas: Se sugiere dar de baja.",
+      "foto": "/catalogo/fotos/106030.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-78",
+          "codigo": "432",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-26",
+      "nombre": "Tascam DR-40",
+      "valor": 190,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Grabadoras y Mezcladoras · TASCAM · Con dos entradas XLR y phantom power.",
+      "foto": "/catalogo/fotos/218332.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-79",
+          "codigo": "1650545",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-80",
+          "codigo": "1681721",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-81",
+          "codigo": "1822641",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-82",
+          "codigo": "1971509",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-83",
+          "codigo": "1822643",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-84",
+          "codigo": "1971516",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-85",
+          "codigo": "1822645",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-86",
+          "codigo": "1822646",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-87",
+          "codigo": "1822642",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-27",
+      "nombre": "Trípode Manfrotto MH804",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Foto · Manfrotto · Trípode del Minor de foto",
+      "foto": "/catalogo/fotos/1473199.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-88",
+          "codigo": "HEAD: F1629395 TRIPOD: A5512625",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-89",
+          "codigo": "HEAD: F1586039 TRIPOD: A5455249",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-90",
+          "codigo": "HEAD: F11773155 TRIPOD: A5630197",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-28",
+      "nombre": "Trípode Manfrotto MVH500A",
+      "valor": 307,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Trípodes · La cabeza soporta una carga de peso máxima de 11 libras y tiene un contrapeso precargado con resorte incorporado de 5.3 libras. Cuenta con un rango de inclin…",
+      "foto": "",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-91",
+          "codigo": "Cabeza: SN/F2408031 Tramos: R0247167",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-92",
+          "codigo": "Cabeza: SN/F2408032 Tramos: R0247901",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-93",
+          "codigo": "Cabeza: SN/F2408034 Tramos: R0247266",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-94",
+          "codigo": "Cabeza: SN/F2408052 Tramos: R0247389",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-95",
+          "codigo": "Cabeza: SN/F2408053 Tramos: R0247398",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-96",
+          "codigo": "Cabeza: SN/F2408054 Tramos: R0247167",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-29",
+      "nombre": "Trípode Manfrotto MVH502A",
+      "valor": 706.63,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Trípodes · Manfrotto · Notas: Pertenece al KIT Sony NXCAM #1. En buen estado. Observaciones: El plato está en la maleta de la cámara. Viene con: Cuerpo, brazo, araña y bolsa.",
+      "foto": "/catalogo/fotos/106055.jpg",
+      "estado": "disponible",
+      "unidades": [
+        {
+          "id": "a-97",
+          "codigo": "HEAD: F-1814153 TRAMOS: A5470016",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-98",
+          "codigo": "CABEZA RE084072 CUERPO A4272601 T-233",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-99",
+          "codigo": "CABEZA RE089060 TRIPODE A4118683",
+          "estado": "disponible"
+        },
+        {
+          "id": "a-100",
+          "codigo": "HEAD: RE084072 TRAMO: A4122335",
+          "estado": "disponible"
+        }
+      ],
+      "tipo": "unidad"
+    },
+    {
+      "id": "p-30",
+      "nombre": "Trípodes GODOX",
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Foto · Pertenencen a los KITs de foto estudio",
+      "foto": "",
+      "estado": "disponible",
+      "unidades": [],
+      "tipo": "cantidad",
+      "cantidad": 6
+    },
+    {
+      "id": "k-1",
+      "nombre": "KIT Sony PXW-Z90V #1",
+      "tipo": "kit",
       "cantidad": 1,
       "valor": 0,
-      "carreras": ["Cine", "Periodismo", "Comunicación"],
-      "descripcion": "Espacio de la bodega. El nombre largo sigue abierto.",
-      "unidades": []
-    },
-    {
-      "id": "kit-entrevista",
-      "nombre": "Kit de entrevista",
-      "tipo": "kit",
-      "cantidad": 5,
-      "valor": 350,
-      "carreras": ["Periodismo", "Comunicación"],
-      "descripcion": "Grabadora, micrófono y cables. Se reserva el kit, no cada pieza.",
-      "unidades": []
-    },
-    {
-      "id": "grabadora",
-      "nombre": "Grabadora",
-      "tipo": "unidad",
-      "valor": 220,
-      "carreras": ["Periodismo"],
-      "descripcion": "Dos unidades.",
-      "unidades": [
-        { "id": "gr-01", "codigo": "GR-01", "estado": "disponible" },
-        { "id": "gr-02", "codigo": "GR-02", "estado": "disponible" }
-      ]
-    },
-    {
-      "id": "panel",
-      "nombre": "Panel LED",
-      "tipo": "cantidad",
-      "cantidad": 12,
-      "valor": 150,
-      "carreras": ["Cine"],
-      "descripcion": "Luz continua.",
-      "unidades": []
-    },
-    {
-      "id": "estabilizador",
-      "nombre": "Estabilizador",
-      "tipo": "unidad",
-      "valor": 900,
-      "carreras": ["Cine"],
-      "desdeSemestre": 4,
-      "descripcion": "Una unidad.",
-      "unidades": [{ "id": "est-01", "codigo": "EST-01", "estado": "disponible" }]
-    },
-    {
-      "id": "drone",
-      "nombre": "Drone",
-      "tipo": "unidad",
-      "valor": 2200,
-      "carreras": ["Cine"],
-      "desdeSemestre": 7,
-      "descripcion": "Solo desde 7.º semestre.",
-      "unidades": [{ "id": "dr-01", "codigo": "DR-01", "estado": "disponible" }]
-    },
-    {
-      "id": "claqueta",
-      "nombre": "Claqueta",
-      "tipo": "cantidad",
-      "cantidad": 8,
-      "valor": 15,
       "carreras": [],
-      "descripcion": "Se presta por cantidad.",
+      "desdeSemestre": null,
+      "descripcion": "Viene con: - Cámara Sony PXW-Z90V. - Trípode Manfrotto 500A.",
+      "foto": "/catalogo/fotos/478365.jpg",
+      "estado": "disponible",
+      "unidades": []
+    },
+    {
+      "id": "k-2",
+      "nombre": "KIT Sony PXW-Z90V #2",
+      "tipo": "kit",
+      "cantidad": 1,
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Viene con: - Cámara Sony PXW-Z90V. - Trípode Manfrotto 500A.",
+      "foto": "/catalogo/fotos/478365.jpg",
+      "estado": "disponible",
+      "unidades": []
+    },
+    {
+      "id": "k-3",
+      "nombre": "KIT GODOX foto estudio #1",
+      "tipo": "kit",
+      "cantidad": 2,
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "El KIT Contiene: - Maleta de transporte. 3 x Godox MS300 Monolight Power Cable Lamp Cover Modeling Lamp Limited 1-Year B&H Warranty Godox XT-16 Wireless Powe…",
+      "foto": "/catalogo/fotos/926912.jpg",
+      "estado": "disponible",
+      "unidades": []
+    },
+    {
+      "id": "k-4",
+      "nombre": "KIT GODOX foto estudio #2",
+      "tipo": "kit",
+      "cantidad": 2,
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "El KIT Contiene: - Maleta de transporte. 3 x Godox MS300 Monolight Power Cable Lamp Cover Modeling Lamp Limited 1-Year B&H Warranty Godox XT-16 Wireless Powe…",
+      "foto": "/catalogo/fotos/926912.jpg",
+      "estado": "disponible",
+      "unidades": []
+    },
+    {
+      "id": "k-5",
+      "nombre": "KIT ikan Onyx-Periodismo",
+      "tipo": "kit",
+      "cantidad": 1,
+      "valor": 0,
+      "carreras": [],
+      "desdeSemestre": null,
+      "descripcion": "Se reserva el kit, no cada pieza.",
+      "foto": "/catalogo/fotos/1252603.jpg",
+      "estado": "disponible",
       "unidades": []
     }
   ]

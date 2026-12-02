@@ -11,9 +11,9 @@ Como administrador, quiero ver carrera, semestre y el uso declarado, y aprobar o
 **Criterios de aceptación:**
 
 - **CA-4.1.1 · Aprobar**
-  DADO una reserva pendiente de Ana, de Cine y 6.º semestre,
+  DADO una reserva pendiente de Andrés, de Cine y 6.º semestre,
   CUANDO Santiago la aprueba,
-  ENTONCES pasa a Aprobada y Ana la ve así sin recargar la página a mano.
+  ENTONCES pasa a Aprobada y Andrés la ve así sin recargar la página a mano.
 
 - **CA-4.1.2 · Rechazar sin motivo**
   DADO una reserva pendiente y el motivo vacío,
