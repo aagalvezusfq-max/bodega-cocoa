@@ -13,7 +13,7 @@ Para la presentación conviene tener dos ventanas del mismo navegador. En una en
 3. Abrir el equipo. Si tiene número de serie, elegir la unidad. Si se presta por cantidad, como un trípode, indicar cuántos.
 4. Dejar el inicio y la devolución. Tienen que caer de lunes a viernes, entre 08:30 y 17:20. Una devolución en sábado o domingo no se envía.
 5. Escribir para qué se usa. Sin ese texto no sale la reserva.
-6. Enviar. Queda **Pendiente**. Se ve en Mis reservas.
+6. Pulsa Enviar reserva. Aparece una confirmación. Con «Sí, enviar» queda **Pendiente** en Mis reservas. «Volver» no la crea.
 
 Una reserva pendiente no aparta el equipo. Dos estudiantes pueden pedir la misma unidad. Se aparta cuando un administrador aprueba.
 
@@ -25,7 +25,7 @@ Una reserva pendiente no aparta el equipo. Dos estudiantes pueden pedir la misma
 4. La nota interna no la ve el estudiante.
 5. Descargar Excel baja un archivo que Excel abre, con objeto, estudiante, fechas, estado y si ya volvió.
 
-Si Andrés vuelve a Mis reservas, la reserva dice **Aprobada** y el plazo de 30 minutos para retirarla.
+Si Andrés vuelve a Mis reservas, la reserva dice **Aprobada** y el plazo de 30 minutos para retirarla. En Mis reservas aparece un círculo rojo con el número de aprobaciones que todavía no abrió. En Reservas, Santiago y Administrador 2 ven el mismo círculo cuando un estudiante envía un pedido. El círculo se quita al pulsar ese botón.
 
 ## Lo que conviene saber en clase
 

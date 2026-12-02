@@ -14,7 +14,7 @@ Historias: HU-1.1, HU-1.2, HU-2.1, HU-3.1, HU-3.2.
 
 - El estudiante solo envía si el equipo corresponde a su carrera y su semestre (PRD S18). El texto es «No corresponde a tu carrera» o «No corresponde a tu semestre».
 - La devolución no cae en sábado ni en domingo. La hora de inicio y de fin cae entre 08:30 y 17:20 (PRD S19).
-- Sin el texto de uso no se envía.
+- Sin el texto de uso no se envía. Antes de crear la reserva, la ficha pide confirmación.
 - Una unidad dañada no se muestra. Un equipo en mantenimiento se ve y no se reserva.
 - Si el valor pasa de 500 dólares, la reserva lleva la línea «objeto extra». El estudiante no ve el monto (PRD S9).
 - Una reserva pendiente no aparta la unidad (PRD S3).

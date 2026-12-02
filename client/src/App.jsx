@@ -14,6 +14,7 @@ import {
 } from "../../src/dominio/reserva.js";
 
 const CLAVE = "bodega-cocoa-reservas-v1";
+const VISTAS = "bodega-cocoa-vistas-v1";
 const USUARIOS = [
   { id: "ana", nombre: "Andrés Ejemplo", rol: "estudiante", carrera: "Cine", semestre: 6, clave: "demo" },
   { id: "santiago", nombre: "Santiago", rol: "administrador", clave: "demo" },
@@ -58,6 +59,28 @@ function Etiqueta({ estado }) {
   return <span className={`etiqueta ${clase}`}>{texto}</span>;
 }
 
+function leerVistas() {
+  try {
+    return JSON.parse(localStorage.getItem(VISTAS) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function marcarVistas(usuarioId, campo, ids) {
+  const vistas = leerVistas();
+  const previas = new Set(vistas[usuarioId]?.[campo] || []);
+  ids.forEach((id) => previas.add(id));
+  vistas[usuarioId] = { ...(vistas[usuarioId] || {}), [campo]: [...previas] };
+  localStorage.setItem(VISTAS, JSON.stringify(vistas));
+  return vistas;
+}
+
+function Punto({ cantidad }) {
+  if (!cantidad) return null;
+  return <span className="punto">{cantidad}</span>;
+}
+
 function Foto({ producto }) {
   if (producto.foto) {
     return <div className="foto"><img src={producto.foto} alt="" /></div>;
@@ -75,6 +98,7 @@ export default function App() {
   const [reservas, setReservas] = useState([]);
   const [productoId, setProductoId] = useState(null);
   const [aviso, setAviso] = useState("");
+  const [vistas, setVistas] = useState({});
 
   useEffect(() => {
     let activo = true;
@@ -100,7 +124,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sincronizar = () => setReservas(leerReservas());
+    const sincronizar = () => {
+      setReservas(leerReservas());
+      setVistas(leerVistas());
+    };
     sincronizar();
     window.addEventListener("storage", sincronizar);
     const reloj = setInterval(sincronizar, 2000);
@@ -132,6 +159,32 @@ export default function App() {
     setProductoId(null);
   }
 
+  function verHistorial() {
+    setVista("historial");
+    const ids = reservas
+      .filter((reserva) => reserva.estudianteId === usuario.id && reserva.estado === "aprobada")
+      .map((reserva) => reserva.id);
+    setVistas(marcarVistas(usuario.id, "aprobadas", ids));
+  }
+
+  function verReservas() {
+    setVista("admin");
+    const ids = reservas.filter((reserva) => reserva.estado === "pendiente").map((reserva) => reserva.id);
+    setVistas(marcarVistas(usuario.id, "pendientes", ids));
+  }
+
+  const vistasUsuario = vistas[usuario?.id] || {};
+  const avisosEstudiante = usuario?.rol === "estudiante"
+    ? reservas.filter((reserva) => (
+      reserva.estudianteId === usuario.id
+      && reserva.estado === "aprobada"
+      && !(vistasUsuario.aprobadas || []).includes(reserva.id)
+    )).length
+    : 0;
+  const avisosAdmin = usuario?.rol === "administrador"
+    ? reservas.filter((reserva) => reserva.estado === "pendiente" && !(vistasUsuario.pendientes || []).includes(reserva.id)).length
+    : 0;
+
   function guardar(lista) {
     localStorage.setItem(CLAVE, JSON.stringify(lista));
     setReservas(lista);
@@ -151,12 +204,18 @@ export default function App() {
             {usuario.rol === "estudiante" && (
               <>
                 <button type="button" className={vista === "catalogo" || vista === "ficha" ? "activa" : ""} onClick={() => setVista("catalogo")}>Catálogo</button>
-                <button type="button" className={vista === "historial" ? "activa" : ""} onClick={() => setVista("historial")}>Mis reservas</button>
+                <button type="button" className={vista === "historial" ? "activa" : ""} onClick={verHistorial}>
+                  Mis reservas
+                  <Punto cantidad={avisosEstudiante} />
+                </button>
                 <button type="button" className={vista === "preguntas" ? "activa" : ""} onClick={() => setVista("preguntas")}>Preguntas</button>
               </>
             )}
             {usuario.rol === "administrador" && (
-              <button type="button" className="activa" onClick={() => setVista("admin")}>Reservas</button>
+              <button type="button" className="activa" onClick={verReservas}>
+                Reservas
+                <Punto cantidad={avisosAdmin} />
+              </button>
             )}
             <span className="cuenta">{usuario.nombre}</span>
             <button type="button" onClick={() => { setUsuario(null); setVista("catalogo"); setAviso(""); }}>Salir</button>
@@ -299,11 +358,12 @@ function Ficha({ producto, estudiante, reservas, onVolver, onEnviar }) {
   const [unidadId, setUnidadId] = useState(libres[0]?.id || "");
   const [cantidad, setCantidad] = useState(1);
   const [mensaje, setMensaje] = useState("");
+  const [confirma, setConfirma] = useState(false);
   const bloqueo = corresponde(producto, estudiante);
   const mantenimiento = producto.estado === "mantenimiento";
 
-  function enviar() {
-    const resultado = crearReserva({
+  function armar() {
+    return crearReserva({
       producto,
       estudiante,
       inicio,
@@ -313,8 +373,24 @@ function Ficha({ producto, estudiante, reservas, onVolver, onEnviar }) {
       unidadId,
       reservas,
     });
+  }
+
+  function pedirEnvio() {
+    const resultado = armar();
     if (!resultado.ok) {
       setMensaje(resultado.mensaje);
+      setConfirma(false);
+      return;
+    }
+    setMensaje("");
+    setConfirma(true);
+  }
+
+  function confirmarEnvio() {
+    const resultado = armar();
+    if (!resultado.ok) {
+      setMensaje(resultado.mensaje);
+      setConfirma(false);
       return;
     }
     onEnviar(resultado.reserva);
@@ -359,9 +435,19 @@ function Ficha({ producto, estudiante, reservas, onVolver, onEnviar }) {
         <p className="ayuda">Sin este texto no se puede enviar la reserva.</p>
       </div>
       {mensaje && <p className="error">{mensaje}</p>}
-      <button className="btn btn-primario" type="button" onClick={enviar} disabled={Boolean(bloqueo) || mantenimiento}>
-        Enviar reserva
-      </button>
+      {confirma ? (
+        <div className="confirma">
+          <p>¿Envías la reserva de {producto.nombre}? Queda pendiente hasta que un administrador la apruebe.</p>
+          <div className="fila">
+            <button className="btn btn-primario" type="button" onClick={confirmarEnvio}>Sí, enviar</button>
+            <button className="btn btn-secundario" type="button" onClick={() => setConfirma(false)}>Volver</button>
+          </div>
+        </div>
+      ) : (
+        <button className="btn btn-primario" type="button" onClick={pedirEnvio} disabled={Boolean(bloqueo) || mantenimiento}>
+          Enviar reserva
+        </button>
+      )}
     </section>
   );
 }
@@ -385,6 +471,7 @@ function Historial({ reservas, onCancelar }) {
           <article key={reserva.id} className="tarjeta">
             <Etiqueta estado={reserva.estado} />
             <h2>{nombres(reserva)}</h2>
+            {reserva.estado === "aprobada" && <p className="ayuda">Se devuelve el {formatoFecha(reserva.fin)}</p>}
             <p>{formatoFecha(reserva.inicio)} – {formatoFecha(reserva.fin)}</p>
             <p>{textoDeEstado(reserva)}</p>
             <p className="ayuda">Uso: {reserva.uso}</p>
@@ -417,7 +504,24 @@ function Admin({ reservas, catalogo, onGuardar }) {
   const [nota, setNota] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [confirma, setConfirma] = useState("");
+  const [abiertaId, setAbiertaId] = useState("");
+  const [cerrando, setCerrando] = useState(false);
   const reserva = reservas.find((item) => item.id === elegida) || reservas[0];
+
+  function cerrar() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setAbiertaId("");
+      setCerrando(false);
+      return;
+    }
+    setCerrando(true);
+  }
+
+  function alCerrar(evento) {
+    if (evento.animationName !== "cerrar") return;
+    setAbiertaId("");
+    setCerrando(false);
+  }
 
   function actualizar(resultado) {
     if (!resultado.ok) {
@@ -427,6 +531,21 @@ function Admin({ reservas, catalogo, onGuardar }) {
     const siguiente = { ...resultado.reserva, notaInterna: nota };
     onGuardar(reservas.map((item) => (item.id === siguiente.id ? siguiente : item)));
     setMensaje(siguiente.estado === "aprobada" ? "Reserva aprobada." : "Reserva rechazada. El estudiante verá el motivo.");
+    setMotivo("");
+    cerrar();
+  }
+
+  function alternar(item) {
+    if (abiertaId === item.id) {
+      cerrar();
+      return;
+    }
+    setCerrando(false);
+    setElegida(item.id);
+    setAbiertaId(item.id);
+    setMensaje("");
+    setNota(item.notaInterna || "");
+    setConfirma("");
     setMotivo("");
   }
 
@@ -477,19 +596,40 @@ function Admin({ reservas, catalogo, onGuardar }) {
           </thead>
           <tbody>
             {reservas.map((item) => (
-              <tr key={item.id} className={item.id === reserva?.id ? "elegida" : ""} onClick={() => { setElegida(item.id); setMensaje(""); setNota(item.notaInterna || ""); setConfirma(""); }}>
+              <tr
+                key={item.id}
+                className={`${abiertaId === item.id ? "elegida" : ""} ${item.estado === "pendiente" ? "pendiente" : ""}`}
+              >
                 <td><button type="button" style={{ background: "none", border: "none", color: "var(--color-acento)", fontWeight: 700, padding: 0 }}>{item.estudiante}</button><br /><span className="ayuda">{item.carrera} · {item.semestre}.º semestre</span></td>
-                <td>{nombres(item)}</td>
+                <td>
+                  {nombres(item)}
+                  {item.estado === "aprobada" && <><br /><span className="ayuda">Se devuelve el {formatoFecha(item.fin)}</span></>}
+                </td>
                 <td>{formatoFecha(item.fin)}</td>
-                <td><Etiqueta estado={item.estado} /></td>
+                <td>
+                  <span className="estado-fila">
+                    <Etiqueta estado={item.estado} />
+                    {item.estado === "pendiente" && (
+                      <button
+                        type="button"
+                        className={abiertaId === item.id ? "flecha abierta" : "flecha"}
+                        aria-expanded={abiertaId === item.id}
+                        aria-label={abiertaId === item.id ? "Cerrar la solicitud" : "Abrir la solicitud"}
+                        onClick={() => alternar(item)}
+                      />
+                    )}
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       )}
-      {reserva && (
-        <article className="tarjeta">
+      {reserva && abiertaId === reserva.id && (reserva.estado === "pendiente" || cerrando) && (
+        <article className={cerrando ? "tarjeta pendiente cerrando" : "tarjeta pendiente"} onAnimationEnd={alCerrar}>
           <h2>{reserva.estudiante}</h2>
+          <p>{reserva.carrera} · {reserva.semestre}.º semestre</p>
+          <p>Equipo: {nombres(reserva)}</p>
           <p>Uso declarado: {reserva.uso}</p>
           {reserva.lineas.some((linea) => {
             const producto = catalogo.find((item) => item.id === linea.productoId);
