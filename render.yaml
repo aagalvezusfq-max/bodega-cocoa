@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: bodega-cocoa
+    runtime: static
+    buildCommand: npm install --prefix client --include=dev && npm run build
+    staticPublishPath: client/dist

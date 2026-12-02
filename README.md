@@ -6,7 +6,7 @@ Prototipo para que el estudiante reserve equipos y el estudio de la Bodega COCOA
 
 **Cliente:** Santiago, administrador de la Bodega COCOA.
 
-No hay URL pública. Se abre en la computadora del equipo.
+Se puede abrir en la computadora del equipo o publicarlo en Render. La dirección pública sale en Render al terminar el despliegue.
 
 ## Cómo ejecutarlo
 
@@ -19,6 +19,12 @@ npm run dev
 Abre http://localhost:5173
 
 En la entrada hay tres cuentas de demostración: Andrés Ejemplo, Santiago y Administrador 2.
+
+## Publicar en Render
+
+El repositorio trae `render.yaml`. En Render, crea un Blueprint y elige este repositorio. Render instala el cliente, ejecuta `npm run build` y publica la carpeta `client/dist`.
+
+La dirección pública aparece en Render cuando el despliegue termina. Las reservas siguen guardadas en el navegador de cada persona.
 
 El recorrido de la presentación está en [docs/guia.md](docs/guia.md).
 

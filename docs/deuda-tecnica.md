@@ -13,4 +13,4 @@ Atajos del prototipo del 2 de diciembre. No son decisiones del cliente.
 | D7 | Una reserva es un equipo o el estudio, no varios objetos en la misma ficha. Se puede enviar otra reserva. | Armar varias líneas en un solo envío (PRD, regla 5). |
 | D8 | El horario por equipo no se edita. Todos usan 08:30–17:20. | Cargar el horario de las computadoras de edición cuando el cliente lo confirme (PRD S19). |
 | D9 | Las preguntas frecuentes son un texto fijo. | No hay chatbot, y el cliente dijo que no es indispensable. |
-| D10 | No está desplegado. Se presenta desde la computadora del equipo. | Una URL pública, si el cliente la pide el 2 de diciembre. |
+| D10 | En Render se publica el sitio estático. Cada navegador guarda sus propias reservas. | Una base compartida, para que dos computadores vean la misma reserva. |

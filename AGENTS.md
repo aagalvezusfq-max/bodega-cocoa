@@ -27,6 +27,7 @@ Prototipo web para reservar equipos y el estudio de la Bodega COCOA. El estudian
 
 - `npm test` — pruebas de dominio
 - `npm run dev` — abre el prototipo en http://localhost:5173
+- `npm run build` — genera el sitio estático en `client/dist`, que publica Render
 - `npm run importar` — copia el catálogo demo si `data/catalogo_demo_estudiantes.zip` está en la carpeta
 
 ## Reglas
