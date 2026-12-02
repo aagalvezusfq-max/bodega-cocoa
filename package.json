@@ -1,0 +1,10 @@
+{
+  "name": "bodega-cocoa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "test": "node --test",
+    "importar": "node scripts/importar-catalogo.js"
+  }
+}

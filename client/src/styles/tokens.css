@@ -1,0 +1,47 @@
+:root {
+  --color-primario: #141414;
+  --color-acento: #c8102e;
+  --color-texto: #141414;
+  --color-texto-secundario: #4a4a4a;
+  --color-fondo: #f7f7f7;
+  --color-superficie: #ffffff;
+  --color-borde: #e4e4e4;
+  --color-borde-campo: #5c5c5c;
+  --color-exito: #1e5c34;
+  --color-exito-fondo: #e3f3e7;
+  --color-info: #1a4a78;
+  --color-info-fondo: #e4eef8;
+  --color-uso: #0e4f48;
+  --color-uso-fondo: #e3f3f0;
+  --color-aviso: #8a5300;
+  --color-aviso-fondo: #fbf1df;
+  --color-error: #7a1218;
+  --color-error-fondo: #fbecea;
+  --color-vencida: #7a2e0e;
+  --color-vencida-fondo: #f8e6d8;
+  --color-no-retirada: #243644;
+  --color-no-retirada-fondo: #e7eef2;
+  --color-neutro: #4a4a4a;
+  --color-neutro-fondo: #edeae6;
+  --color-mantenimiento: #5c3d00;
+  --color-mantenimiento-fondo: #f8efd4;
+  --color-danado: #6b2a12;
+  --color-danado-fondo: #f8e6dc;
+
+  --fuente-titulos: "Newsreader", Georgia, serif;
+  --fuente-texto: "Source Sans 3", system-ui, sans-serif;
+
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+  --espacio-7: 48px;
+
+  --radio-control: 10px;
+  --radio-tarjeta: 16px;
+  --radio-etiqueta: 999px;
+
+  --sombra-tarjeta: 0 1px 2px rgb(20 20 20 / 0.08), 0 4px 12px rgb(20 20 20 / 0.06);
+}

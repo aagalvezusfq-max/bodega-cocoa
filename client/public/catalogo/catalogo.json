@@ -1,0 +1,112 @@
+{
+  "origen": "respaldo",
+  "nota": "Catálogo de respaldo para ensayar el flujo. El de D2L lo reemplaza npm run importar.",
+  "productos": [
+    {
+      "id": "cam-cine",
+      "nombre": "Cámara de cine",
+      "tipo": "unidad",
+      "valor": 1800,
+      "carreras": ["Cine"],
+      "desdeSemestre": 5,
+      "descripcion": "Hay tres cuerpos. Se elige la unidad.",
+      "unidades": [
+        { "id": "cam-01", "codigo": "CAM-01", "estado": "disponible" },
+        { "id": "cam-02", "codigo": "CAM-02", "estado": "disponible" },
+        { "id": "cam-03", "codigo": "CAM-03", "estado": "danado" }
+      ]
+    },
+    {
+      "id": "tripode",
+      "nombre": "Trípode",
+      "tipo": "cantidad",
+      "cantidad": 30,
+      "valor": 40,
+      "carreras": [],
+      "descripcion": "Se presta por cantidad. Treinta trípodes son un solo objeto.",
+      "unidades": []
+    },
+    {
+      "id": "micro",
+      "nombre": "Micrófono de solapa",
+      "tipo": "unidad",
+      "estado": "mantenimiento",
+      "valor": 90,
+      "carreras": [],
+      "descripcion": "No se puede reservar mientras está en mantenimiento.",
+      "unidades": [{ "id": "mic-01", "codigo": "MIC-01", "estado": "mantenimiento" }]
+    },
+    {
+      "id": "estudio",
+      "nombre": "Estudio de TV · Miguel de Santiago",
+      "tipo": "espacio",
+      "cantidad": 1,
+      "valor": 0,
+      "carreras": ["Cine", "Periodismo", "Comunicación"],
+      "descripcion": "Espacio de la bodega. El nombre largo sigue abierto.",
+      "unidades": []
+    },
+    {
+      "id": "kit-entrevista",
+      "nombre": "Kit de entrevista",
+      "tipo": "kit",
+      "cantidad": 5,
+      "valor": 350,
+      "carreras": ["Periodismo", "Comunicación"],
+      "descripcion": "Grabadora, micrófono y cables. Se reserva el kit, no cada pieza.",
+      "unidades": []
+    },
+    {
+      "id": "grabadora",
+      "nombre": "Grabadora",
+      "tipo": "unidad",
+      "valor": 220,
+      "carreras": ["Periodismo"],
+      "descripcion": "Dos unidades.",
+      "unidades": [
+        { "id": "gr-01", "codigo": "GR-01", "estado": "disponible" },
+        { "id": "gr-02", "codigo": "GR-02", "estado": "disponible" }
+      ]
+    },
+    {
+      "id": "panel",
+      "nombre": "Panel LED",
+      "tipo": "cantidad",
+      "cantidad": 12,
+      "valor": 150,
+      "carreras": ["Cine"],
+      "descripcion": "Luz continua.",
+      "unidades": []
+    },
+    {
+      "id": "estabilizador",
+      "nombre": "Estabilizador",
+      "tipo": "unidad",
+      "valor": 900,
+      "carreras": ["Cine"],
+      "desdeSemestre": 4,
+      "descripcion": "Una unidad.",
+      "unidades": [{ "id": "est-01", "codigo": "EST-01", "estado": "disponible" }]
+    },
+    {
+      "id": "drone",
+      "nombre": "Drone",
+      "tipo": "unidad",
+      "valor": 2200,
+      "carreras": ["Cine"],
+      "desdeSemestre": 7,
+      "descripcion": "Solo desde 7.º semestre.",
+      "unidades": [{ "id": "dr-01", "codigo": "DR-01", "estado": "disponible" }]
+    },
+    {
+      "id": "claqueta",
+      "nombre": "Claqueta",
+      "tipo": "cantidad",
+      "cantidad": 8,
+      "valor": 15,
+      "carreras": [],
+      "descripcion": "Se presta por cantidad.",
+      "unidades": []
+    }
+  ]
+}
