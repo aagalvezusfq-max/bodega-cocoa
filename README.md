@@ -1,6 +1,6 @@
 # Bodega COCOA
 
-Sistema web para que el estudiante reserve equipos de la Bodega COCOA y el administrador apruebe, anote y siga el préstamo.
+Sistema web para que el estudiante reserve equipos y el estudio de la Bodega COCOA, y el administrador apruebe, anote y descargue el reporte.
 
 **Integrantes:** Andrés Gálvez
 

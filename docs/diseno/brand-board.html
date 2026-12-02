@@ -9,20 +9,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Source+Sans+3:wght@400;700&display=swap">
 <style>
 :root {
-  --color-primario: #3d2914; --color-acento: #1a4f4c; --color-texto: #1c1612; --color-texto-secundario: #5c5148;
-  --color-fondo: #f3ebdd; --color-superficie: #ffffff; --color-borde: #e4d8c8; --color-borde-campo: #6b5e54;
+  --color-primario: #141414; --color-acento: #c8102e; --color-texto: #141414; --color-texto-secundario: #4a4a4a;
+  --color-fondo: #f7f7f7; --color-superficie: #ffffff; --color-borde: #e4e4e4; --color-borde-campo: #5c5c5c;
   --color-exito: #1e5c34; --color-exito-fondo: #e3f3e7; --color-info: #1a4a78; --color-info-fondo: #e4eef8;
-  --color-prestamo: #0e4f48; --color-prestamo-fondo: #e3f3f0; --color-aviso: #8a5300; --color-aviso-fondo: #fbf1df;
-  --color-error: #9b1c1c; --color-error-fondo: #fbecea; --color-vencida: #7a2e0e; --color-vencida-fondo: #f8e6d8;
+  --color-uso: #0e4f48; --color-uso-fondo: #e3f3f0; --color-aviso: #8a5300; --color-aviso-fondo: #fbf1df;
+  --color-error: #7a1218; --color-error-fondo: #fbecea; --color-vencida: #7a2e0e; --color-vencida-fondo: #f8e6d8;
   --color-no-retirada: #243644; --color-no-retirada-fondo: #e7eef2; --color-neutro: #4a4a4a; --color-neutro-fondo: #edeae6;
   --color-mantenimiento: #5c3d00; --color-mantenimiento-fondo: #f8efd4; --color-danado: #6b2a12; --color-danado-fondo: #f8e6dc;
   --fuente-titulos: "Newsreader", Georgia, serif; --fuente-texto: "Source Sans 3", system-ui, sans-serif;
   --espacio-1: 4px; --espacio-2: 8px; --espacio-3: 12px; --espacio-4: 16px; --espacio-5: 24px; --espacio-6: 32px; --espacio-7: 48px;
   --radio-control: 10px; --radio-tarjeta: 16px; --radio-etiqueta: 999px;
-  --sombra-tarjeta: 0 1px 2px rgb(61 41 20 / 0.08), 0 4px 12px rgb(61 41 20 / 0.06);
+  --sombra-tarjeta: 0 1px 2px rgb(20 20 20 / 0.08), 0 4px 12px rgb(20 20 20 / 0.06);
 }
 * { box-sizing: border-box; }
-html { background: var(--color-fondo); }
+html { background: var(--color-fondo); border-top: 8px solid var(--color-acento); }
 body { margin: 0; background: var(--color-fondo); color: var(--color-texto); font-family: var(--fuente-texto); font-size: 16px; line-height: 1.5; }
 h1, h2, h3, h4 { font-family: var(--fuente-titulos); font-weight: 600; margin: 0; line-height: 1.15; }
 p { margin: 0; }
@@ -83,7 +83,7 @@ p { margin: 0; }
 tr.elegida td:first-child { box-shadow: inset 4px 0 0 var(--color-primario); }
 .e-pendiente { background: var(--color-aviso-fondo); color: var(--color-aviso); }
 .e-aprobada { background: var(--color-info-fondo); color: var(--color-info); }
-.e-prestamo { background: var(--color-prestamo-fondo); color: var(--color-prestamo); }
+.e-uso { background: var(--color-uso-fondo); color: var(--color-uso); }
 .e-devuelta { background: var(--color-exito-fondo); color: var(--color-exito); }
 .e-rechazada { background: var(--color-error-fondo); color: var(--color-error); }
 .e-cancelada { background: var(--color-neutro-fondo); color: var(--color-neutro); }
@@ -115,7 +115,7 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; background: var(--color-primario); color: #fff; padding: var(--espacio-3); font-weight: 700; }
 td { padding: var(--espacio-3); border-top: 1px solid var(--color-borde); vertical-align: top; }
 td a { color: var(--color-acento); font-weight: 700; }
-.nota { margin-top: var(--espacio-2); padding: var(--espacio-2) var(--espacio-3); border-left: 4px solid var(--color-primario); background: var(--color-fondo); font-size: 14px; }
+.nota { margin-top: var(--espacio-2); padding: var(--espacio-2) var(--espacio-3); border-left: 4px solid var(--color-acento); background: var(--color-superficie); font-size: 14px; }
 .nota b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 .acciones { display: flex; gap: var(--espacio-3); flex-wrap: wrap; }
 .tono { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espacio-4); }
@@ -140,7 +140,7 @@ td a { color: var(--color-acento); font-weight: 700; }
 
   <header class="cabecera">
     <div>
-      <p class="eyebrow">Brand board · v1.0 · noviembre 2026</p>
+      <p class="eyebrow">Brand board · v1.1 · diciembre 2026</p>
       <h1>Bodega COCOA</h1>
       <p class="concepto">La ficha de préstamo de la bodega: eliges el equipo, ves si te lo prestaron y sabes cuándo devolverlo.</p>
       <div class="claves"><span class="clave">claro</span><span class="clave">preciso</span><span class="clave">bodega</span></div>
@@ -153,29 +153,29 @@ td a { color: var(--color-acento); font-weight: 700; }
 
   <section class="seccion">
     <h2>Color</h2>
-    <p class="sub">Cacao para la marca y las acciones. Verde ficha solo para enlaces y foco. Todo texto cumple 4.5:1 o más.</p>
+    <p class="sub">Negro para el texto y el botón. Rojo para el enlace, el foco y el filete. Blanco de fondo. Son los colores de la USFQ y de COCOA. Todo texto cumple 4.5:1 o más.</p>
     <div class="swatches">
-      <div class="swatch"><div class="muestra" style="background:var(--color-primario);color:#fff">Aa 13.7:1</div><div class="info"><b>Cacao</b><code>--color-primario · #3D2914</code><p>Botón primario, encabezados, marca</p></div></div>
-      <div class="swatch"><div class="muestra" style="background:var(--color-acento);color:#fff">Aa 9.2:1</div><div class="info"><b>Verde ficha</b><code>--color-acento · #1A4F4C</code><p>Enlaces y foco. Nunca en botones</p></div></div>
-      <div class="swatch"><div class="muestra" style="background:var(--color-fondo);color:var(--color-texto);border-bottom:1px solid var(--color-borde)">Aa 15.1:1</div><div class="info"><b>Tinta</b><code>--color-texto · #1C1612</code><p>Texto principal sobre papel</p></div></div>
-      <div class="swatch"><div class="muestra" style="background:var(--color-fondo);color:var(--color-texto-secundario);border-bottom:1px solid var(--color-borde)">Aa 6.5:1</div><div class="info"><b>Papel y cartón</b><code>--color-fondo · #F3EBDD</code><p>Fondo de página; texto secundario #5C5148</p></div></div>
+      <div class="swatch"><div class="muestra" style="background:var(--color-primario);color:#fff">Aa 18.4:1</div><div class="info"><b>Negro</b><code>--color-primario · #141414</code><p>Botón primario, encabezados, marca</p></div></div>
+      <div class="swatch"><div class="muestra" style="background:var(--color-acento);color:#fff">Aa 5.9:1</div><div class="info"><b>Rojo</b><code>--color-acento · #C8102E</code><p>Enlaces, foco y filete. No es un estado</p></div></div>
+      <div class="swatch"><div class="muestra" style="background:var(--color-superficie);color:var(--color-texto);border-bottom:1px solid var(--color-borde)">Aa 18.4:1</div><div class="info"><b>Blanco</b><code>--color-superficie · #FFFFFF</code><p>Tarjetas. El texto es negro</p></div></div>
+      <div class="swatch"><div class="muestra" style="background:var(--color-fondo);color:var(--color-texto-secundario);border-bottom:1px solid var(--color-borde)">Aa 8.3:1</div><div class="info"><b>Fondo</b><code>--color-fondo · #F7F7F7</code><p>Campo de la página; texto secundario #4A4A4A</p></div></div>
     </div>
     <p class="grupo-label">Estados de una reserva</p>
     <div class="estados-paleta">
       <div class="par e-pendiente">Pendiente<span>#8A5300 sobre #FBF1DF · 5.6:1</span></div>
       <div class="par e-aprobada">Aprobada<span>#1A4A78 sobre #E4EEF8 · 7.8:1</span></div>
-      <div class="par e-prestamo">En préstamo<span>#0E4F48 sobre #E3F3F0 · 8.2:1</span></div>
+      <div class="par e-uso">En uso<span>#0E4F48 sobre #E3F3F0 · 8.2:1</span></div>
       <div class="par e-devuelta">Devuelta<span>#1E5C34 sobre #E3F3E7 · 6.9:1</span></div>
-      <div class="par e-rechazada">Rechazada<span>#9B1C1C sobre #FBECEA · 7.1:1</span></div>
+      <div class="par e-rechazada">Rechazada<span>#7A1218 sobre #FBECEA · 9.5:1</span></div>
       <div class="par e-cancelada">Cancelada<span>#4A4A4A sobre #EDEAE6 · 7.4:1</span></div>
       <div class="par e-noretirada">No retirada<span>#243644 sobre #E7EEF2 · 10.6:1</span></div>
-      <div class="par e-vencida">Vencida<span>#7A2E0E sobre #F8E6D8 · 7.8:1</span></div>
+      <div class="par e-vencida">Entrega vencida<span>#7A2E0E sobre #F8E6D8 · 7.8:1</span></div>
     </div>
     <p class="grupo-label">Estados de un objeto</p>
     <div class="estados-paleta">
       <div class="par e-mantenimiento">En mantenimiento<span>#5C3D00 sobre #F8EFD4 · 8.6:1</span></div>
       <div class="par e-danado">Dañado · solo el administrador<span>#6B2A12 sobre #F8E6DC · 8.8:1</span></div>
-      <div class="par" style="background:var(--color-fondo);color:var(--color-texto-secundario);border:1px solid var(--color-borde)">No corresponde a tu carrera<span>Texto cartón sobre papel · 6.5:1. Se ve, y no se puede agregar.</span></div>
+      <div class="par" style="background:var(--color-fondo);color:var(--color-texto-secundario);border:1px solid var(--color-borde)">No corresponde a tu carrera<span>Texto gris sobre blanco · 8.3:1. Se ve, y no se puede agregar.</span></div>
     </div>
   </section>
 
@@ -224,12 +224,12 @@ td a { color: var(--color-acento); font-weight: 700; }
       <div class="tarjeta"><h3>Estados de la reserva</h3><div class="pills">
         <span class="etiqueta e-pendiente">Pendiente</span>
         <span class="etiqueta e-aprobada">Aprobada</span>
-        <span class="etiqueta e-prestamo">En préstamo</span>
+        <span class="etiqueta e-uso">En uso</span>
         <span class="etiqueta e-devuelta">Devuelta</span>
         <span class="etiqueta e-rechazada">Rechazada</span>
         <span class="etiqueta e-cancelada">Cancelada</span>
         <span class="etiqueta e-noretirada">No retirada</span>
-        <span class="etiqueta e-vencida">Vencida</span>
+        <span class="etiqueta e-vencida">Entrega vencida</span>
       </div></div>
       <div class="tarjeta"><h3>Tarjeta de equipo</h3><div class="pila">
         <div class="equipo">
@@ -244,6 +244,14 @@ td a { color: var(--color-acento); font-weight: 700; }
             <h4>Trípode</h4>
             <p>Se presta por cantidad. Foto de Google del objeto.</p>
             <p class="quedan">Quedan 18 de 30</p>
+            <p>Si hay varias cámaras, se elige la unidad. Horario 08:30–17:20.</p>
+          </div>
+        </div>
+        <div class="equipo">
+          <div class="cuerpo">
+            <h4>Estudio de TV</h4>
+            <p>Miguel de Santiago. Es un espacio, no una cantidad.</p>
+            <p class="quedan">Horario 08:30–17:20</p>
           </div>
         </div>
         <div class="equipo fuera">
@@ -259,7 +267,7 @@ td a { color: var(--color-acento); font-weight: 700; }
           <div class="campo"><label>Inicio</label><div class="input">vie 21 nov · 10:00</div></div>
           <div class="campo"><label>Devolución</label><div class="input">vie 5 dic · 16:00</div></div>
         </div>
-        <p style="font-size:14px;color:var(--color-texto-secundario)">Es un rango, no un turno. Puede durar el semestre. Los 30 minutos son el plazo para retirar después de la aprobación.</p>
+        <p style="font-size:14px;color:var(--color-texto-secundario)">Es un rango, no un turno. Puede durar el semestre. La hora tiene que caer en el horario de ese equipo o espacio. Los 30 minutos son el plazo para retirar.</p>
       </div></div>
       <div class="tarjeta"><h3>Mensajes</h3><div class="pila">
         <div class="mensaje m-carga"><p>Cargando el catálogo…</p></div>
@@ -314,8 +322,8 @@ td a { color: var(--color-acento); font-weight: 700; }
           <div class="filtros">
             <span class="filtro activo">Pendientes · 4</span>
             <span class="filtro">Aprobadas · 2</span>
-            <span class="filtro">En préstamo · 6</span>
-            <span class="filtro">Vencidas · 1</span>
+            <span class="filtro">En uso · 6</span>
+            <span class="filtro">Entrega vencida · 1</span>
           </div>
           <table>
             <thead><tr><th>Estudiante</th><th>Equipo</th><th>Devolución</th><th>Estado</th></tr></thead>
@@ -324,21 +332,21 @@ td a { color: var(--color-acento); font-weight: 700; }
                 <td><a href="#">Ana Ejemplo</a><br><span style="font-size:14px;color:var(--color-texto-secundario)">Cine · 6.º semestre</span>
                   <div class="nota"><b>Nota interna</b>Devolvió un cable dañado en octubre.</div>
                 </td>
-                <td>2 trípodes</td>
+                <td>2 trípodes · Estudio de TV</td>
                 <td>vie 5 dic · 16:00</td>
                 <td><span class="etiqueta e-pendiente">Pendiente</span></td>
               </tr>
               <tr>
                 <td><a href="#">Bruno Ejemplo</a><br><span style="font-size:14px;color:var(--color-texto-secundario)">Periodismo · 3.º semestre</span></td>
-                <td>1 grabadora</td>
+                <td>Cámara · unidad 2</td>
                 <td>lun 24 nov · 17:00</td>
-                <td><span class="etiqueta e-prestamo">En préstamo</span></td>
+                <td><span class="etiqueta e-uso">En uso</span></td>
               </tr>
               <tr>
                 <td><a href="#">Carla Ejemplo</a><br><span style="font-size:14px;color:var(--color-texto-secundario)">Comunicación · 4.º semestre</span></td>
                 <td>1 micrófono de solapa</td>
                 <td>jue 13 nov · 16:00</td>
-                <td><span class="etiqueta e-vencida">Vencida</span></td>
+                <td><span class="etiqueta e-vencida">Entrega vencida</span></td>
               </tr>
               <tr>
                 <td><a href="#">Diego Ejemplo</a><br><span style="font-size:14px;color:var(--color-texto-secundario)">Cine · 2.º semestre</span></td>
@@ -351,6 +359,7 @@ td a { color: var(--color-acento); font-weight: 700; }
           <div class="acciones">
             <span class="btn btn-primario">Aprobar reserva</span>
             <span class="btn btn-secundario">Rechazar</span>
+            <span class="btn btn-secundario">Descargar Excel</span>
           </div>
           <p style="font-size:14px;color:var(--color-texto-secundario)">La nota interna no la ve Ana. El daño de un objeto tampoco: solo queda esta nota y, si el equipo sigue dañado, la marca «Dañado» en el catálogo del administrador.</p>
         </div>
@@ -371,7 +380,7 @@ td a { color: var(--color-acento); font-weight: 700; }
     <div class="seccion reglas"><h2>Reglas</h2><div class="tarjeta"><ul>
       <li>El estado de la reserva siempre visible y siempre con texto.</li>
       <li>Un solo botón primario por pantalla.</li>
-      <li>Zonas táctiles de 44 px; foco de 3 px en verde ficha.</li>
+      <li>Zonas táctiles de 44 px; foco de 3 px en rojo.</li>
       <li>Al estudiante no se le muestra el daño, la nota interna ni el valor en dólares.</li>
     </ul></div></div>
     <div class="seccion reglas"><h2>No hacemos</h2><div class="tarjeta"><ul>
