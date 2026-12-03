@@ -7,7 +7,7 @@ Atajos del prototipo del 2 de diciembre. No son decisiones del cliente.
 | D1 | Las reservas se guardan en `localStorage` de ese navegador. | Una base compartida, para que dos computadores vean la misma reserva. |
 | D2 | El correo de aprobación, de no retirado y de entrega vencida no se envía. La pantalla lo dice en Preguntas. | El envío real, cuando se cierre el canal (PRD S24). |
 | D3 | El reporte es CSV, no un libro de Excel con formato. | Confirmar las columnas con el cliente (PRD S21) y, si hace falta, un .xlsx. |
-| D4 | El catálogo en el repositorio es de respaldo: 10 objetos para ensayar. | Importar `catalogo_demo_estudiantes.zip` con `npm run importar`. El zip no estaba en esta computadora. |
+| D4 | El zip de D2L no está en el repositorio. El prototipo ya muestra ese demo: 30 productos, 100 unidades y 5 kits, en `client/public/catalogo`. | Si el archivo de D2L cambia, volver a ejecutar `npm run importar`. |
 | D5 | No se crean ni se editan equipos, fotos, mantenimiento ni daño desde la pantalla. | HU-2.2. |
 | D6 | No hay botón de «ya retiró» ni de «ya devolvió». El estado pasa a No retirada solo si el plazo de 30 minutos ya venció al abrir la lista. | El mostrador confirma retiro y devolución (PRD S6). |
 | D7 | Una reserva es un equipo o el estudio, no varios objetos en la misma ficha. Se puede enviar otra reserva. | Armar varias líneas en un solo envío (PRD, regla 5). |

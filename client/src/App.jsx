@@ -283,7 +283,7 @@ function Entrada({ onEntrar }) {
   return (
     <section className="tarjeta">
       <h1>Entrar</h1>
-      <p>Cuentas de demostración para la presentación. La clave de las tres es demo.</p>
+      <p>Cuentas de demostración para la presentación. El botón entra directo.</p>
       <div className="entrada">
         {USUARIOS.map((persona) => (
           <article key={persona.id} className="tarjeta">
@@ -600,7 +600,7 @@ function Admin({ reservas, catalogo, onGuardar }) {
                 key={item.id}
                 className={`${abiertaId === item.id ? "elegida" : ""} ${item.estado === "pendiente" ? "pendiente" : ""}`}
               >
-                <td><button type="button" style={{ background: "none", border: "none", color: "var(--color-acento)", fontWeight: 700, padding: 0 }}>{item.estudiante}</button><br /><span className="ayuda">{item.carrera} · {item.semestre}.º semestre</span></td>
+                <td><button type="button" style={{ background: "none", border: "none", color: "var(--color-acento)", fontWeight: 700, padding: 0 }} onClick={() => alternar(item)}>{item.estudiante}</button><br /><span className="ayuda">{item.carrera} · {item.semestre}.º semestre</span></td>
                 <td>
                   {nombres(item)}
                   {item.estado === "aprobada" && <><br /><span className="ayuda">Se devuelve el {formatoFecha(item.fin)}</span></>}

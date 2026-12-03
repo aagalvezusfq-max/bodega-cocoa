@@ -9,8 +9,8 @@ Para la presentación conviene tener dos ventanas del mismo navegador. En una en
 ## El estudiante reserva
 
 1. Entrar como Andrés Ejemplo.
-2. En Catálogo, buscar por nombre. «Sony» o «cámara» muestran la Sony PXW-Z90V.
-3. Abrir el equipo. Si tiene número de serie, elegir la unidad. Si se presta por cantidad, como un trípode, indicar cuántos.
+2. En Catálogo, buscar «PXW-Z90V» y abrir Sony PXW-Z90V. «Sony» también lista micrófonos y kits. «Cámara» lista varios equipos.
+3. Abrir el equipo. Si tiene número de serie, elegir la unidad. La Sony deja marcada la 200319. Si se presta por cantidad, como un trípode, indicar cuántos.
 4. Dejar el inicio y la devolución. Tienen que caer de lunes a viernes, entre 08:30 y 17:20. Una devolución en sábado o domingo no se envía.
 5. Escribir para qué se usa. Sin ese texto no sale la reserva.
 6. Pulsa Enviar reserva. Aparece una confirmación. Con «Sí, enviar» queda **Pendiente** en Mis reservas. «Volver» no la crea.
